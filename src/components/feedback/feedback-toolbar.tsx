@@ -105,7 +105,7 @@ export function FeedbackToolbar({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex flex-col gap-3 p-3.5 rounded-xl border border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md shadow-lg shadow-black/10">
+      <div className="flex flex-col gap-3 p-3.5 rounded-xl border border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md shadow-lg shadow-black/10">
         {/* Top Row: Search + Action Buttons */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Input */}

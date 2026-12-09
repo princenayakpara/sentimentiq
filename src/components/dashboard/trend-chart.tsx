@@ -22,7 +22,7 @@ export function TrendChart({ trend }: TrendChartProps) {
   const hasData = Boolean(trend && trend.length > 0);
 
   return (
-    <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md shadow-lg shadow-black/10 flex flex-col">
+    <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md shadow-lg shadow-black/10 flex flex-col">
       <CardHeader className="p-4 pb-2 border-b border-white/[0.04]">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">

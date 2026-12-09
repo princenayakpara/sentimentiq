@@ -32,8 +32,8 @@ export function TopicEvidenceDialog({
 }: TopicEvidenceDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl bg-[#0E152E] border-white/10 text-foreground max-h-[85vh] flex flex-col">
-        <DialogHeader className="border-b border-white/[0.08] pb-3">
+      <DialogContent className="max-w-xl bg-[#0B1022] border-white/10 text-foreground max-h-[85vh] flex flex-col">
+        <DialogHeader className="border-b border-white/[0.07] pb-3">
           <div className="flex items-center gap-2 text-indigo-400 text-xs font-semibold uppercase tracking-wider">
             <Layers className="size-3.5" />
             <span>Supporting Evidence</span>

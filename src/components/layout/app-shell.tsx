@@ -23,7 +23,7 @@ export function AppShell({ children }: AppShellProps) {
       try {
         const response = await fetch("/api/auth/session", { cache: "no-store" });
         const session: { user?: { role?: string } } | null = await response.json();
-        if (!session?.user || session.user.role !== "admin") {
+        if (!session?.user || (session.user.role !== "admin" && session.user.role !== "user")) {
           router.replace("/login?expired=1");
         }
       } catch {

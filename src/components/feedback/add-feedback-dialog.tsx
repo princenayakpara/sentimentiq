@@ -89,7 +89,7 @@ export function AddFeedbackDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg bg-[#0E152E] border-white/10 text-foreground">
+      <DialogContent className="max-w-lg bg-[#0B1022] border-white/10 text-foreground">
         <DialogHeader>
           <DialogTitle className="font-heading text-lg font-bold flex items-center gap-2">
             <Plus className="size-4 text-indigo-400" />

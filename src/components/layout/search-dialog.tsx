@@ -235,7 +235,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           <DialogTitle>Quick Search & Navigation</DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center px-4 border-b border-white/[0.08] bg-white/[0.02]">
+        <div className="flex items-center px-4 border-b border-white/[0.07] bg-white/[0.02]">
           <Search className="size-4 text-muted-foreground shrink-0 mr-3" />
           <Input
             value={query}
@@ -429,7 +429,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           )}
         </div>
 
-        <div className="p-3 border-t border-white/[0.08] bg-black/20 flex items-center justify-between text-xs text-muted-foreground">
+        <div className="p-3 border-t border-white/[0.07] bg-black/20 flex items-center justify-between text-xs text-muted-foreground">
           <span>
             {trimmedQuery.length < 2
               ? "Type at least 2 characters to search feedback"

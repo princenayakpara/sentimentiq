@@ -198,8 +198,8 @@ export function ImportView() {
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
               className={cn(
-                "relative rounded-xl border-2 border-dashed p-10 text-center transition-all bg-[#0E152E]/80 backdrop-blur-md",
-                "border-slate-700 hover:border-indigo-500/70 hover:bg-[#0E152E]",
+                "relative rounded-xl border-2 border-dashed p-10 text-center transition-all bg-[#0B1022]/85 backdrop-blur-md",
+                "border-slate-700 hover:border-indigo-500/70 hover:bg-[#0B1022]",
               )}
             >
               <input
@@ -251,7 +251,7 @@ export function ImportView() {
 
             {/* Paste Raw CSV Mode */}
             {pasteMode && (
-              <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-4 space-y-3">
+              <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-300">Paste Raw CSV Text</span>
                   <button
@@ -267,7 +267,7 @@ export function ImportView() {
                   value={rawCsv}
                   onChange={(e) => setRawCsv(e.target.value)}
                   placeholder="text,source,rating,date&#10;Great product!,survey,5,2026-11-20"
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/90 p-3 font-mono text-xs text-slate-200 placeholder-slate-600 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/90 p-3 font-mono text-xs text-slate-200 placeholder-slate-600 focus:border-indigo-500 focus:outline-none"
                 />
                 <Button
                   disabled={!rawCsv.trim() || validating}
@@ -291,7 +291,7 @@ export function ImportView() {
           </div>
 
           {/* Guide Card */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 space-y-4 backdrop-blur-md">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 space-y-4 backdrop-blur-md">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
               CSV Schema Specifications
             </h4>
@@ -300,7 +300,7 @@ export function ImportView() {
                 <span className="text-slate-400 block text-[11px] font-medium mb-1">
                   Supported Column Headers:
                 </span>
-                <code className="block p-2 rounded bg-slate-900 border border-slate-800 font-mono text-indigo-300 text-[11px]">
+                <code className="block p-2 rounded bg-slate-900 border border-white/[0.07] font-mono text-indigo-300 text-[11px]">
                   text, source, rating, date
                 </code>
               </div>
@@ -322,7 +322,7 @@ export function ImportView() {
                   <span><strong className="text-slate-200">date:</strong> Optional submission timestamp (ISO or YYYY-MM-DD).</span>
                 </li>
               </ul>
-              <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+              <div className="pt-3 border-t border-white/[0.07] text-[11px] text-slate-400 leading-relaxed">
                 Deterministic SHA-256 fingerprinting ensures duplicate customer records are rejected, preserving data purity for analytics.
               </div>
             </div>
@@ -335,7 +335,7 @@ export function ImportView() {
         <div className="space-y-5 animate-in fade-in-0 duration-200">
           {/* Summary Metric Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="rounded-xl border border-slate-800 bg-[#0E152E]/90 p-4 space-y-1">
+            <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-4 space-y-1">
               <span className="text-[11px] font-medium text-slate-400">Total Rows Detected</span>
               <p className="text-xl font-bold text-white">{validation.totalRows}</p>
             </div>
@@ -354,7 +354,7 @@ export function ImportView() {
           </div>
 
           {/* Action Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0E152E]/90 p-4 rounded-xl border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0B1022]/90 p-4 rounded-xl border border-white/[0.07]">
             <div>
               <h3 className="text-sm font-semibold text-white">
                 Import Preview & Verification {file ? `(${file.name})` : "(Pasted CSV)"}
@@ -400,11 +400,11 @@ export function ImportView() {
           )}
 
           {/* Preview Table */}
-          <div className="rounded-xl border border-slate-800 bg-[#0E152E]/90 overflow-hidden shadow-xl">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-slate-900/80 text-slate-400">
+                  <tr className="border-b border-white/[0.07] bg-slate-900/80 text-slate-400">
                     <th className="py-2.5 px-3 font-semibold w-16">Row #</th>
                     <th className="py-2.5 px-3 font-semibold w-28">Status</th>
                     <th className="py-2.5 px-3 font-semibold w-28">Source</th>
@@ -466,7 +466,7 @@ export function ImportView() {
               </table>
             </div>
             {validation.rows.length > 30 && (
-              <div className="p-2.5 text-center text-xs text-slate-500 border-t border-slate-800 bg-slate-900/40">
+              <div className="p-2.5 text-center text-xs text-slate-500 border-t border-white/[0.07] bg-slate-900/40">
                 Showing first 30 of {validation.rows.length} records.
               </div>
             )}
@@ -476,7 +476,7 @@ export function ImportView() {
 
       {/* Import Completion Card */}
       {importResult && (
-        <div className="rounded-xl border border-emerald-500/30 bg-[#0E152E]/90 p-8 text-center space-y-4 shadow-xl backdrop-blur-md animate-in zoom-in-95 duration-200">
+        <div className="rounded-xl border border-emerald-500/30 bg-[#0B1022]/90 p-8 text-center space-y-4 shadow-xl backdrop-blur-md animate-in zoom-in-95 duration-200">
           <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
             <CheckCircle2 className="size-8" />
           </div>
@@ -487,7 +487,7 @@ export function ImportView() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-6 bg-slate-900/80 px-6 py-3 rounded-lg border border-slate-800 text-xs">
+          <div className="inline-flex items-center gap-6 bg-slate-900/80 px-6 py-3 rounded-lg border border-white/[0.07] text-xs">
             <div>
               <span className="text-slate-400 block text-[10px]">Ingested Records</span>
               <strong className="text-emerald-400 text-sm">{importResult.importedCount}</strong>

@@ -138,7 +138,7 @@ export function TopicsView() {
               <SelectTrigger className="w-36 h-8 text-xs bg-white/[0.03] border-white/10 text-foreground">
                 <SelectValue placeholder="Select Range" />
               </SelectTrigger>
-              <SelectContent className="bg-[#0E152E] border-white/10 text-xs">
+              <SelectContent className="bg-[#0B1022] border-white/10 text-xs">
                 {RANGES.map((r) => (
                   <SelectItem key={r.value} value={r.value}>
                     {r.label}
@@ -165,7 +165,7 @@ export function TopicsView() {
 
       {/* Top Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+        <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="space-y-0.5">
               <span className="text-xs text-muted-foreground font-medium">
@@ -181,7 +181,7 @@ export function TopicsView() {
           </CardContent>
         </Card>
 
-        <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+        <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="space-y-0.5">
               <span className="text-xs text-muted-foreground font-medium">
@@ -197,7 +197,7 @@ export function TopicsView() {
           </CardContent>
         </Card>
 
-        <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+        <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="space-y-0.5">
               <span className="text-xs text-muted-foreground font-medium">
@@ -213,7 +213,7 @@ export function TopicsView() {
           </CardContent>
         </Card>
 
-        <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+        <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
           <CardContent className="p-4 flex items-center justify-between">
             <div className="space-y-0.5">
               <span className="text-xs text-muted-foreground font-medium">
@@ -234,7 +234,7 @@ export function TopicsView() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Topics Frequency & Breakdown */}
         <div className="lg:col-span-2 space-y-4">
-          <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+          <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
             <CardHeader className="p-4 pb-3 border-b border-white/[0.04] flex flex-row items-center justify-between">
               <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
                 <Hash className="size-4 text-indigo-400" />
@@ -324,7 +324,7 @@ export function TopicsView() {
         {/* Right Column: Recurring Complaints & Positive Themes */}
         <div className="space-y-6">
           {/* Recurring Complaints */}
-          <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+          <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
             <CardHeader className="p-4 pb-2 border-b border-white/[0.04]">
               <CardTitle className="text-sm font-semibold text-rose-400 flex items-center gap-2">
                 <AlertTriangle className="size-4" />
@@ -365,7 +365,7 @@ export function TopicsView() {
           </Card>
 
           {/* Positive Praise Themes */}
-          <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+          <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
             <CardHeader className="p-4 pb-2 border-b border-white/[0.04]">
               <CardTitle className="text-sm font-semibold text-emerald-400 flex items-center gap-2">
                 <Smile className="size-4" />

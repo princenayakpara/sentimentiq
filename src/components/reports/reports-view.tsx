@@ -153,9 +153,9 @@ export function ReportsView() {
       />
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#0E152E]/90 p-4 rounded-xl border border-slate-800/80 shadow-md">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#0B1022]/90 p-4 rounded-xl border border-white/[0.07] shadow-md">
         {/* Type Tabs */}
-        <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-800 w-full sm:w-auto">
+        <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-white/[0.07] w-full sm:w-auto">
           <button
             type="button"
             onClick={() => handleFilterChange("all")}
@@ -202,7 +202,7 @@ export function ReportsView() {
             placeholder="Search report titles & summaries..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-slate-800 bg-slate-900/80 pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-white/[0.07] bg-slate-900/80 pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -237,7 +237,7 @@ export function ReportsView() {
           {filteredReports.map((report) => (
             <div
               key={report.id}
-              className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg backdrop-blur-sm transition-all hover:border-slate-700 space-y-3"
+              className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg backdrop-blur-sm transition-all hover:border-slate-700 space-y-3"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="space-y-1">
@@ -305,7 +305,7 @@ export function ReportsView() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed bg-slate-900/40 p-3 rounded-lg border border-slate-800/60">
+              <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed bg-slate-900/40 p-3 rounded-lg border border-white/[0.07]/60">
                 {report.summary}
               </p>
 
@@ -333,9 +333,9 @@ export function ReportsView() {
       {/* Report Details Modal */}
       {selectedReport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in-0 duration-200">
-          <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-800 bg-[#0B1020] p-6 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.07] bg-[#0B1020] p-6 shadow-2xl space-y-6">
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/[0.07]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-base font-bold text-white tracking-tight">
@@ -389,7 +389,7 @@ export function ReportsView() {
               <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
                 Executive Overview
               </h4>
-              <p className="text-xs text-slate-200 leading-relaxed bg-slate-900/70 p-4 rounded-xl border border-slate-800">
+              <p className="text-xs text-slate-200 leading-relaxed bg-slate-900/70 p-4 rounded-xl border border-white/[0.07]">
                 {selectedReport.summary}
               </p>
             </div>
@@ -405,7 +405,7 @@ export function ReportsView() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {selectedReport.keyFindings.map((f, i) => (
-                    <div key={i} className="p-3.5 rounded-lg border border-slate-800 bg-slate-900/60 space-y-1.5">
+                    <div key={i} className="p-3.5 rounded-lg border border-white/[0.07] bg-slate-900/60 space-y-1.5">
                       <h5 className="text-xs font-bold text-slate-200">{f.title}</h5>
                       <p className="text-xs text-slate-400 leading-relaxed">{f.detail}</p>
                     </div>
@@ -417,7 +417,7 @@ export function ReportsView() {
             {/* Friction Points & Needs */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Complaints / Friction */}
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2.5">
+              <div className="p-4 rounded-xl border border-white/[0.07] bg-slate-900/50 space-y-2.5">
                 <h4 className="text-xs font-semibold text-rose-400 flex items-center gap-1.5">
                   <AlertTriangle className="size-3.5" />
                   Reported Complaints & Friction
@@ -433,7 +433,7 @@ export function ReportsView() {
               </div>
 
               {/* Recommendations */}
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/50 space-y-2.5">
+              <div className="p-4 rounded-xl border border-white/[0.07] bg-slate-900/50 space-y-2.5">
                 <h4 className="text-xs font-semibold text-indigo-400 flex items-center gap-1.5">
                   <CheckCircle2 className="size-3.5" />
                   Recommended Action Plan
@@ -463,7 +463,7 @@ export function ReportsView() {
                   {supportingFeedback.map((f) => (
                     <div
                       key={f.id}
-                      className="p-3 rounded-lg border border-slate-800 bg-slate-900/70 space-y-1.5"
+                      className="p-3 rounded-lg border border-white/[0.07] bg-slate-900/70 space-y-1.5"
                     >
                       <div className="flex items-center justify-between text-[11px]">
                         <div className="flex items-center gap-1.5">

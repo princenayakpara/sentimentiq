@@ -95,7 +95,7 @@ export function FeedbackDetailSheet({
       >
         <div className="p-6 space-y-6">
           {/* Header */}
-          <SheetHeader className="p-0 space-y-2 border-b border-white/[0.08] pb-4">
+          <SheetHeader className="p-0 space-y-2 border-b border-white/[0.07] pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <SentimentBadge
@@ -156,7 +156,7 @@ export function FeedbackDetailSheet({
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 block">
               Customer Statement
             </span>
-            <div className="p-4 rounded-xl border border-white/[0.08] bg-[#0E152E]/80 text-xs sm:text-sm leading-relaxed text-foreground select-text shadow-inner">
+            <div className="p-4 rounded-xl border border-white/[0.07] bg-[#0B1022]/85 text-xs sm:text-sm leading-relaxed text-foreground select-text shadow-inner">
               &ldquo;{feedback.text}&rdquo;
             </div>
           </div>
@@ -293,7 +293,7 @@ export function FeedbackDetailSheet({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-white/[0.08] bg-black/40 flex items-center justify-between gap-3">
+        <div className="p-4 border-t border-white/[0.07] bg-black/40 flex items-center justify-between gap-3">
           {onDelete ? (
             <Button
               variant="destructive"

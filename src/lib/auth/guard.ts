@@ -1,7 +1,6 @@
 import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
 import { jsonError } from "@/lib/api/errors";
-import { isAuthConfigurationValid } from "@/auth";
 
 const SESSION_COOKIE =
   process.env.NODE_ENV === "production"
@@ -24,8 +23,8 @@ export async function requireAdmin(request: Request): Promise<NextResponse | nul
     }
   }
 
-  const secret = process.env.AUTH_SECRET;
-  if (!secret || !isAuthConfigurationValid()) {
+  const secret = process.env.AUTH_SECRET?.trim() ?? "";
+  if (secret.length < 32 || /replace|placeholder|your_/i.test(secret)) {
     return jsonError("Authentication is not configured.", 503, "AUTH_NOT_CONFIGURED");
   }
 
@@ -36,7 +35,7 @@ export async function requireAdmin(request: Request): Promise<NextResponse | nul
       cookieName: SESSION_COOKIE,
       secureCookie: process.env.NODE_ENV === "production",
     });
-    if (token?.role === "admin") return null;
+    if (token?.role === "admin" || token?.role === "user") return null;
   } catch {
     // Malformed or expired tokens are treated as unauthenticated.
   }

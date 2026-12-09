@@ -78,29 +78,30 @@ export function MetricsGrid({ stats, loading }: MetricsGridProps) {
         return (
           <Card
             key={card.title}
-            className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md shadow-lg shadow-black/10 hover:border-white/20 transition-all group"
+            className="relative overflow-hidden border-white/[0.07] bg-[#0B1022]/85 hover:border-white/[0.15] transition-all duration-200 group"
           >
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
             <CardContent className="p-4 flex flex-col justify-between h-full space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-muted-foreground">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                   {card.title}
                 </span>
                 <div
-                  className={`size-7 rounded-lg border flex items-center justify-center shrink-0 ${card.accent}`}
+                  className={`size-7 rounded-lg border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.accent}`}
                 >
                   <Icon className="size-3.5" />
                 </div>
               </div>
 
               <div>
-                <div className="text-2xl font-bold tracking-tight text-foreground font-heading">
+                <div className="text-2xl font-bold tracking-tight text-white font-heading tabular">
                   {loading ? (
                     <div className="h-7 w-16 bg-white/10 rounded animate-pulse" />
                   ) : (
                     card.value
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-1 truncate">
+                <p className="text-[11px] text-slate-400 mt-1 truncate">
                   {loading ? (
                     <span className="inline-block h-3 w-24 bg-white/5 rounded animate-pulse" />
                   ) : (

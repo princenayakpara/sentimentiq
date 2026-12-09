@@ -1,11 +1,10 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/api/rate-limit";
-
-const scrypt = promisify(scryptCallback);
+import { verifyPassword } from "@/lib/auth/password";
+import { connectToDatabase } from "@/lib/db/mongoose";
+import { UserModel } from "@/lib/models/user";
 const credentialsSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(1024),
@@ -34,19 +33,6 @@ export function isAuthConfigurationValid(): boolean {
     Boolean(salt && Buffer.from(salt, "base64url").length >= 16) &&
     Boolean(hash && Buffer.from(hash, "base64url").length === 64)
   );
-}
-
-async function verifyPassword(password: string, encoded: string): Promise<boolean> {
-  const [algorithm, salt, expected] = encoded.split("$");
-  if (algorithm !== "scrypt" || !salt || !expected) return false;
-  try {
-    const expectedBytes = Buffer.from(expected, "base64url");
-    if (expectedBytes.length !== 64) return false;
-    const actual = (await scrypt(password, Buffer.from(salt, "base64url"), 64)) as Buffer;
-    return timingSafeEqual(actual, expectedBytes);
-  } catch {
-    return false;
-  }
 }
 
 export async function verifyAdminCredentials(
@@ -78,27 +64,53 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: { email: {}, password: { type: "password" } },
       async authorize(rawCredentials, request) {
         const attempts = checkRateLimit(request, "auth:login", 5, 15 * 60_000);
-        if (!attempts.ok || !isAuthConfigurationValid()) return null;
+        const secret = process.env.AUTH_SECRET?.trim() ?? "";
+        if (!attempts.ok || secret.length < 32) return null;
+
         const parsed = credentialsSchema.safeParse(rawCredentials);
         if (!parsed.success) return null;
         const { email, password } = parsed.data;
-        if (!(await verifyAdminCredentials(email, password))) return null;
-        return {
-          id: "sentimentiq-admin",
-          name: "Administrator",
-          email: process.env.ADMIN_EMAIL!.trim().toLowerCase(),
-          role: "admin",
-        };
+
+        // 1. Check single-admin environment credentials
+        if (isAuthConfigurationValid() && (await verifyAdminCredentials(email, password))) {
+          return {
+            id: "sentimentiq-admin",
+            name: "Administrator",
+            email: process.env.ADMIN_EMAIL!.trim().toLowerCase(),
+            role: "admin",
+          };
+        }
+
+        // 2. Check registered MongoDB user accounts
+        try {
+          await connectToDatabase();
+          const user = await UserModel.findOne({ email: email.toLowerCase() }).lean();
+          if (!user || !(await verifyPassword(password, user.passwordHash))) {
+            return null;
+          }
+          return {
+            id: user._id.toString(),
+            name: user.name,
+            email: user.email,
+            role: user.role === "admin" ? "admin" : "user",
+          };
+        } catch {
+          return null;
+        }
       },
     }),
   ],
   callbacks: {
     jwt({ token, user }) {
-      if (user?.role === "admin") token.role = "admin";
+      if (user?.role === "admin" || user?.role === "user") {
+        token.role = user.role;
+      }
       return token;
     },
     session({ session, token }) {
-      if (session.user && token.role === "admin") session.user.role = "admin";
+      if (session.user && (token.role === "admin" || token.role === "user")) {
+        session.user.role = token.role;
+      }
       return session;
     },
   },

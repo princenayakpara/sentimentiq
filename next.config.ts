@@ -32,6 +32,7 @@ export function getSecurityHeaders(isProduction = process.env.NODE_ENV === "prod
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["mongoose"],
   experimental: {
     agentFeedback: true,
   },

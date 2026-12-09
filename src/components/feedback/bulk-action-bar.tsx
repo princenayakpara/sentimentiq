@@ -67,7 +67,7 @@ export function BulkActionBar({
   };
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-2.5 rounded-2xl sm:rounded-full border border-indigo-500/30 bg-[#0E152E]/95 backdrop-blur-xl shadow-2xl shadow-black/40 text-xs max-w-[95vw]">
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-2.5 rounded-2xl sm:rounded-full border border-indigo-500/30 bg-[#0B1022]/95 backdrop-blur-xl shadow-2xl shadow-black/40 text-xs max-w-[95vw]">
       <span className="font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono whitespace-nowrap">
         {selectedCount} selected
         {selectedCount > batchLimit ? ` (batch cap: ${batchLimit})` : ""}

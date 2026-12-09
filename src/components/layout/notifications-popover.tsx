@@ -289,9 +289,9 @@ export function NotificationsPopover() {
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-80 sm:w-96 p-0 bg-[#0E152E]/95 border-white/10 backdrop-blur-xl shadow-2xl"
+        className="w-80 sm:w-96 p-0 bg-[#0B1022]/95 border-white/10 backdrop-blur-xl shadow-2xl"
       >
-        <div className="flex items-center justify-between p-3.5 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between p-3.5 border-b border-white/[0.07]">
           <div className="flex items-center gap-2">
             <span className="font-heading text-sm font-semibold text-foreground">
               Notifications
@@ -391,7 +391,7 @@ export function NotificationsPopover() {
           )}
         </div>
 
-        <div className="p-2.5 border-t border-white/[0.08] text-center bg-black/20">
+        <div className="p-2.5 border-t border-white/[0.07] text-center bg-black/20">
           <p className="text-[11px] text-muted-foreground">
             Live SentimentIQ queue, reports & health events
           </p>

@@ -152,7 +152,7 @@ export function InsightsView() {
       />
 
       {/* Generator Control Card */}
-      <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg backdrop-blur-sm">
+      <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg backdrop-blur-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-3 flex-1">
             <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function InsightsView() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">Time Horizon</label>
-                <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-800">
+                <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-white/[0.07]">
                   {(["7d", "30d", "90d", "all"] as const).map((r) => (
                     <button
                       key={r}
@@ -192,7 +192,7 @@ export function InsightsView() {
                   value={focus}
                   onChange={(e) => setFocus(e.target.value)}
                   placeholder="e.g. Onboarding friction, billing surprises, enterprise reporting needs"
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/80 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
               </div>
             </div>
@@ -240,7 +240,7 @@ export function InsightsView() {
                 "px-3 py-1.5 rounded-lg border text-xs truncate max-w-[220px] transition-colors shrink-0",
                 selectedReport?.id === rep.id
                   ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-300"
-                  : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200",
+                  : "border-white/[0.07] bg-slate-900/60 text-slate-400 hover:text-slate-200",
               )}
             >
               {rep.title}
@@ -264,8 +264,8 @@ export function InsightsView() {
         /* Report Details Section */
         <div className="space-y-6">
           {/* Header Card */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-6 shadow-xl backdrop-blur-sm">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-6 shadow-xl backdrop-blur-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.07]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h1 className="text-lg font-bold text-white tracking-tight">{selectedReport.title}</h1>
@@ -313,7 +313,7 @@ export function InsightsView() {
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2">
                   Executive Overview
                 </h3>
-                <p className="text-sm text-slate-200 leading-relaxed bg-slate-900/60 p-4 rounded-lg border border-slate-800/80">
+                <p className="text-sm text-slate-200 leading-relaxed bg-slate-900/60 p-4 rounded-lg border border-white/[0.07]">
                   {selectedReport.summary}
                 </p>
               </div>
@@ -339,14 +339,14 @@ export function InsightsView() {
 
           {/* Key Strategic Findings */}
           {selectedReport.keyFindings && selectedReport.keyFindings.length > 0 && (
-            <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
+            <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
               <div className="flex items-center gap-2">
                 <Lightbulb className="size-4 text-amber-400" />
                 <h3 className="text-sm font-semibold text-white">Key Diagnostic Findings</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {selectedReport.keyFindings.map((finding, idx) => (
-                  <div key={idx} className="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-2">
+                  <div key={idx} className="rounded-lg border border-white/[0.07] bg-slate-900/60 p-4 space-y-2">
                     <div className="flex items-center gap-2">
                       <span className="flex size-5 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold">
                         {idx + 1}
@@ -363,14 +363,14 @@ export function InsightsView() {
           {/* Friction & Needs Two-Column Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Recurring Friction / Churn Risks */}
-            <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg backdrop-blur-sm space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+            <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg backdrop-blur-sm space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
                 <AlertTriangle className="size-4 text-rose-400" />
                 <h3 className="text-sm font-semibold text-white">Recurring Friction Points</h3>
               </div>
               <ul className="space-y-2.5">
                 {selectedReport.complaints.map((item, idx) => (
-                  <li key={idx} className="text-xs text-slate-300 bg-slate-900/50 p-3 rounded-lg border border-slate-800/80 flex items-start gap-2.5">
+                  <li key={idx} className="text-xs text-slate-300 bg-slate-900/50 p-3 rounded-lg border border-white/[0.07] flex items-start gap-2.5">
                     <span className="size-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
@@ -379,14 +379,14 @@ export function InsightsView() {
             </div>
 
             {/* Customer Needs & Desires */}
-            <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg backdrop-blur-sm space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+            <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg backdrop-blur-sm space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
                 <CheckCircle2 className="size-4 text-emerald-400" />
                 <h3 className="text-sm font-semibold text-white">Expressed Customer Needs</h3>
               </div>
               <ul className="space-y-2.5">
                 {selectedReport.customerNeeds.map((item, idx) => (
-                  <li key={idx} className="text-xs text-slate-300 bg-slate-900/50 p-3 rounded-lg border border-slate-800/80 flex items-start gap-2.5">
+                  <li key={idx} className="text-xs text-slate-300 bg-slate-900/50 p-3 rounded-lg border border-white/[0.07] flex items-start gap-2.5">
                     <span className="size-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
@@ -396,8 +396,8 @@ export function InsightsView() {
           </div>
 
           {/* Prioritized Actionable Recommendations */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
               <ArrowUpRight className="size-4 text-indigo-400" />
               <h3 className="text-sm font-semibold text-white">Prioritized Product & Operational Recommendations</h3>
             </div>
@@ -408,7 +408,7 @@ export function InsightsView() {
                 return (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 p-3.5 rounded-lg border border-slate-800/80 bg-slate-900/70"
+                    className="flex items-start gap-3 p-3.5 rounded-lg border border-white/[0.07] bg-slate-900/70"
                   >
                     <Badge
                       className={cn(
@@ -433,8 +433,8 @@ export function InsightsView() {
 
           {/* Supporting Feedback Evidence */}
           {supportingFeedback.length > 0 && (
-            <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-6 shadow-xl backdrop-blur-sm space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-white/[0.07]">
                 <div className="flex items-center gap-2">
                   <BookOpen className="size-4 text-indigo-400" />
                   <h3 className="text-sm font-semibold text-white">Supporting Feedback Citations</h3>
@@ -447,7 +447,7 @@ export function InsightsView() {
                 {supportingFeedback.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-lg border border-slate-800/90 bg-slate-900/60 p-3.5 space-y-2 hover:border-slate-700 transition-colors"
+                    className="rounded-lg border border-white/[0.07]/90 bg-slate-900/60 p-3.5 space-y-2 hover:border-slate-700 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -459,7 +459,7 @@ export function InsightsView() {
                     <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed italic">
                       &ldquo;{item.text}&rdquo;
                     </p>
-                    <div className="text-[10px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-800/60">
+                    <div className="text-[10px] text-slate-500 flex items-center justify-between pt-1 border-t border-white/[0.07]/60">
                       <span>{formatDate(item.submittedAt)}</span>
                       {item.isSeed && <span className="text-amber-500/80 font-mono">SEEDED DEMO</span>}
                     </div>

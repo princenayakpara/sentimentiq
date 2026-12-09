@@ -150,7 +150,7 @@ export function DashboardView({ initialData }: DashboardViewProps) {
               <SelectTrigger className="w-36 h-8 text-xs bg-white/[0.03] border-white/10 text-foreground">
                 <SelectValue placeholder="Select Range" />
               </SelectTrigger>
-              <SelectContent className="bg-[#0E152E] border-white/10 text-xs">
+              <SelectContent className="bg-[#0B1022] border-white/10 text-xs">
                 {RANGES.map((r) => (
                   <SelectItem key={r.value} value={r.value}>
                     {r.label}

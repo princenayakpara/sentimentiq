@@ -25,11 +25,11 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-72 p-0 bg-[#090D1C] border-r border-white/10 flex flex-col justify-between"
+        className="w-72 p-0 bg-[#060913] border-r border-white/[0.07] flex flex-col justify-between"
       >
         <div>
           {/* Brand Header */}
-          <div className="flex h-16 items-center px-4 border-b border-white/[0.08]">
+          <div className="flex h-14 items-center px-4 border-b border-white/[0.07]">
             <Link
               href="/dashboard"
               onClick={() => onOpenChange(false)}
@@ -93,7 +93,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/[0.08] bg-black/20">
+        <div className="p-4 border-t border-white/[0.07] bg-black/20">
           <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-medium text-foreground flex items-center gap-1.5">

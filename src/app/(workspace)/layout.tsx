@@ -12,7 +12,8 @@ async function AuthorizedWorkspace({
 }) {
   await connection();
   const session = await auth();
-  if (session?.user?.role !== "admin") redirect("/login");
+  const role = session?.user?.role;
+  if (role !== "admin" && role !== "user") redirect("/login");
   return <AppShell>{children}</AppShell>;
 }
 

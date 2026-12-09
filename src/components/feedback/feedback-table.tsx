@@ -89,7 +89,7 @@ export function FeedbackTable({
   };
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md shadow-xl overflow-hidden">
+    <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md shadow-xl overflow-hidden">
       <Table>
         <TableHeader className="bg-white/[0.02] border-b border-white/[0.06]">
           <TableRow className="border-white/[0.06] hover:bg-transparent">
@@ -267,7 +267,7 @@ export function FeedbackTable({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="end"
-                        className="w-40 bg-[#0E152E] border-white/10 text-xs"
+                        className="w-40 bg-[#0B1022] border-white/10 text-xs"
                       >
                         <DropdownMenuItem
                           onClick={() => onViewDetail(item)}

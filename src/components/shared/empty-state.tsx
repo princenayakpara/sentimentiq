@@ -38,7 +38,7 @@ export function EmptyState({
     >
       <div className="relative mb-4 flex items-center justify-center">
         <div className="absolute inset-0 rounded-full bg-indigo-500/10 blur-xl scale-150" />
-        <div className="relative flex size-14 items-center justify-center rounded-2xl border border-white/10 bg-[#0E152E] shadow-inner text-indigo-400">
+        <div className="relative flex size-14 items-center justify-center rounded-2xl border border-white/10 bg-[#0B1022] shadow-inner text-indigo-400">
           <Icon className="size-6" />
         </div>
       </div>

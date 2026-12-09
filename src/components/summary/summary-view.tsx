@@ -279,7 +279,7 @@ export function SummaryView() {
       </div>
 
       {/* Generator Configuration Bar */}
-      <div className="no-print p-4 rounded-xl border border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md shadow-lg shadow-black/10 space-y-4">
+      <div className="no-print p-4 rounded-xl border border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md shadow-lg shadow-black/10 space-y-4">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Mode Switcher */}
@@ -428,7 +428,7 @@ export function SummaryView() {
 
         {/* Selected Feedback Picker Drawer */}
         {summaryMode === "ids" && (
-          <div className="rounded-xl border border-white/[0.08] bg-black/25 p-3.5 space-y-3">
+          <div className="rounded-xl border border-white/[0.07] bg-black/25 p-3.5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs">
                 <span className="font-semibold text-foreground">
@@ -523,7 +523,7 @@ export function SummaryView() {
         {/* Left 3 Columns: Active Report Display */}
         <div className="lg:col-span-3 space-y-6">
           {!currentReport ? (
-            <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+            <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
               <CardContent className="p-12 text-center space-y-3">
                 <div className="size-12 rounded-2xl border border-white/10 bg-white/[0.02] flex items-center justify-center text-indigo-400 mx-auto">
                   <FileText className="size-6" />
@@ -550,7 +550,7 @@ export function SummaryView() {
           ) : (
             <div className="print-document space-y-6">
               {/* Report Header Card */}
-              <Card className="border-white/[0.08] bg-[#0E152E]/80 backdrop-blur-md shadow-xl">
+              <Card className="border-white/[0.07] bg-[#0B1022]/85 backdrop-blur-md shadow-xl">
                 <CardHeader className="p-6 pb-4 border-b border-white/[0.06] space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold flex items-center gap-1.5">
@@ -724,7 +724,7 @@ export function SummaryView() {
                         {supportingFeedback.map((item) => (
                           <div
                             key={item.id}
-                            className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-3.5 space-y-2 hover:border-white/20 transition-colors"
+                            className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3.5 space-y-2 hover:border-white/20 transition-colors"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5">
@@ -771,7 +771,7 @@ export function SummaryView() {
 
         {/* Right 1 Column: Past Generated Summaries */}
         <div className="no-print space-y-4">
-          <Card className="border-white/[0.08] bg-[#0E152E]/70 backdrop-blur-md">
+          <Card className="border-white/[0.07] bg-[#0B1022]/80 backdrop-blur-md">
             <CardHeader className="p-4 pb-2 border-b border-white/[0.04] flex flex-row items-center justify-between">
               <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <BookOpen className="size-3.5 text-indigo-400" />

@@ -550,7 +550,7 @@ export function FeedbackView() {
           if (!open) setDeleteConfirmId(null);
         }}
       >
-        <AlertDialogContent className="bg-[#0E152E] border-white/10 text-foreground max-w-md">
+        <AlertDialogContent className="bg-[#0B1022] border-white/10 text-foreground max-w-md">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-base font-bold">
               Confirm Deletion

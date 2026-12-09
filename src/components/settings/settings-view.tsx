@@ -214,8 +214,8 @@ export function SettingsView() {
         {/* Main Settings Form */}
         <form onSubmit={handleSave} className="lg:col-span-2 space-y-6">
           {/* Workspace Preferences */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
               <Sliders className="size-4 text-indigo-400" />
               <h3 className="text-sm font-semibold text-white">Workspace Configuration</h3>
             </div>
@@ -230,7 +230,7 @@ export function SettingsView() {
                   value={workspaceName}
                   onChange={(e) => setWorkspaceName(e.target.value)}
                   maxLength={80}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/90 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
@@ -241,7 +241,7 @@ export function SettingsView() {
                 <select
                   value={defaultSource}
                   onChange={(e) => setDefaultSource(e.target.value as FeedbackSource)}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
                 >
                   {SOURCES.map((s) => (
                     <option key={s} value={s}>
@@ -258,7 +258,7 @@ export function SettingsView() {
                 <select
                   value={defaultDateRangeDays}
                   onChange={(e) => setDefaultDateRangeDays(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
                 >
                   <option value={7}>Last 7 days</option>
                   <option value={30}>Last 30 days</option>
@@ -274,7 +274,7 @@ export function SettingsView() {
                 <select
                   value={analysisBatchSize}
                   onChange={(e) => setAnalysisBatchSize(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.07] bg-slate-900/90 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
                 >
                   <option value={5}>5 records per batch</option>
                   <option value={10}>10 records per batch (Recommended)</option>
@@ -284,8 +284,8 @@ export function SettingsView() {
           </div>
 
           {/* AI Sentiment Analysis Tuning */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-white/[0.07]">
               <div className="flex items-center gap-2">
                 <Sparkles className="size-4 text-indigo-400" />
                 <h3 className="text-sm font-semibold text-white">AI Classification Thresholds</h3>
@@ -320,7 +320,7 @@ export function SettingsView() {
               </div>
 
               {/* Toggles */}
-              <div className="space-y-3 pt-2 border-t border-slate-800">
+              <div className="space-y-3 pt-2 border-t border-white/[0.07]">
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="space-y-0.5">
                     <span className="text-xs font-medium text-slate-200 block">
@@ -385,14 +385,14 @@ export function SettingsView() {
         {/* Diagnostics & Data Management Sidebar */}
         <div className="space-y-6">
           {/* Live Diagnostics Card */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
               <Database className="size-4 text-emerald-400" />
               <h3 className="text-sm font-semibold text-white">System Diagnostics</h3>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-white/[0.07]">
                 <span className="text-slate-400">Database Status:</span>
                 {health?.database?.status === "connected" ? (
                   <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-[10px]">
@@ -405,7 +405,7 @@ export function SettingsView() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-white/[0.07]">
                 <span className="text-slate-400">AI Provider Status:</span>
                 {(() => {
                   const status: AIProviderStatus =
@@ -466,7 +466,7 @@ export function SettingsView() {
                       ? "A placeholder API key was detected. Replace it with a real key to switch from Demo Mode to Live OpenAI."
                       : "Deterministic Demo Mode is active because OPENAI_API_KEY is unset."}
                   </p>
-                  <div className="rounded bg-slate-950/90 border border-slate-800 p-2 font-mono text-[10px] text-slate-300 space-y-0.5">
+                  <div className="rounded bg-slate-950/90 border border-white/[0.07] p-2 font-mono text-[10px] text-slate-300 space-y-0.5">
                     <div># In .env.local or Vercel Env Vars:</div>
                     <div className="text-indigo-300">OPENAI_API_KEY=sk-...</div>
                     <div className="text-slate-400">OPENAI_MODEL=gpt-4o-mini</div>
@@ -487,7 +487,7 @@ export function SettingsView() {
               )}
 
               {health?.counts && (
-                <div className="p-3 rounded-lg bg-slate-900/70 border border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-lg bg-slate-900/70 border border-white/[0.07] space-y-1.5">
                   <div className="flex items-center justify-between text-slate-400">
                     <span>Total Feedback Records:</span>
                     <strong className="text-white">{health.counts.feedback}</strong>
@@ -512,8 +512,8 @@ export function SettingsView() {
           </div>
 
           {/* Demo Data Management */}
-          <div className="rounded-xl border border-slate-800/80 bg-[#0E152E]/90 p-5 shadow-lg space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B1022]/90 p-5 shadow-lg space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-white/[0.07]">
               <Layers className="size-4 text-amber-400" />
               <h3 className="text-sm font-semibold text-white">Data Management</h3>
             </div>

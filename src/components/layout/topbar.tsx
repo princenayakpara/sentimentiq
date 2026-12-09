@@ -36,7 +36,7 @@ export function Topbar({ onOpenMobileNav, onOpenSearch }: TopbarProps) {
   const currentTitle = ROUTE_TITLES[pathname] ?? "Workspace";
 
   return (
-    <header className="no-print sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-white/[0.08] bg-[#0B1020]/80 px-4 sm:px-6 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-white/[0.07] bg-[#060913]/80 px-4 sm:px-6 backdrop-blur-xl">
       {/* Left: Mobile Toggle & Breadcrumbs */}
       <div className="flex items-center gap-3">
         <Button
